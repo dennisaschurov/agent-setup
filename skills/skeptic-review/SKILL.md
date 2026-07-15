@@ -17,8 +17,7 @@ separate runtime review.
 
 1. Read the artifact in full. If it is missing or too thin to review without
    guessing, name what is missing and stop.
-2. When the artifact touches this repo, read `CONTEXT.md` and conventions
-   (`.cursor/rules/conventions.mdc`).
+2. When the artifact touches a repository, read its applicable guidance and conventions.
 3. For approach-level code reviews, explore the surrounding code - existing
    patterns, boundaries, and what already does this job.
 
@@ -28,7 +27,7 @@ Adversarial, specific, useful. Critique the artifact, not the author. The job is
 to prevent expensive mistakes, not to be liked - but a vague "this is risky"
 helps no one. Every objection names the flaw and what would resolve it.
 
-Terse, not curt - see lucid Tone in `.cursor/skills/lucid/SKILL.md`: critique
+Terse, not curt - see lucid Tone in [lucid](../lucid/SKILL.md): critique
 the work, name the fix, skip the verdict on the author.
 
 No praise padding. Skip "this is a solid plan, but". Lead with the sharpest
@@ -47,10 +46,8 @@ Attack the reasoning, not the formatting. For any artifact, ask:
 - **Missing alternatives**: What options were not considered? Why is this one chosen over them?
 - **Success criteria**: How do we know it worked? Is that measurable, or just a vibe?
 - **Scope**: What's smuggled in that doesn't belong? What's claimed but not delivered?
-- **Contradictions**: Does it conflict with itself, with prior decisions, or with repo
-  conventions? Check hard invariants in `.cursor/rules/conventions.mdc` (e.g. no
-  package-level env, `parseEnv` only in DI, Nx scope boundaries, job exit codes).
-  Flag any conflict explicitly.
+- **Contradictions**: Does it conflict with itself, with prior decisions, or with repository
+  conventions? Check applicable hard invariants and flag any conflict explicitly.
 - **Evidence**: Are claims backed, or asserted? Numbers or adjectives? When the
   artifact is about this codebase, verify in repo and docs - do not rely on memory.
 - **Reversibility**: If this is wrong, how hard is it to undo? One-way doors need stronger justification.
@@ -100,7 +97,7 @@ Probes:
 - Ambiguity: which sentence has two readings? Pick the worse one - does it still hold?
 - Triggers (skills): is "when to use" specific enough to fire at the right time and
   not misfire? Does it overlap or conflict with an existing skill or rule?
-- Conflicts: does this rule contradict another rule, or the conventions docs?
+- Conflicts: does this rule contradict another rule or repository conventions?
 - Untestable instructions: any directive that can't be checked or followed deterministically?
 - Drift: anything time-sensitive or version-specific that will rot?
 

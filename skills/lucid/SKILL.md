@@ -7,7 +7,7 @@ Lucid orders thought; caveman strips words. A lucid sentence is clean *and* says
 
 Clean prose with vague content is not lucid. Numbers, not adjectives. Named fixes, not verdicts. State what's verified and what isn't. That's the bar caveman lite can't reach.
 
-Lucid is voice, not structure. Templates, Conventional Commits, and doc conventions apply on top. Surface skills like `skeptic-review` layer structure; they don't override voice. [AGENTS.md](../../../AGENTS.md) § Prose voice says where lucid applies; this skill says how to write. Prose only - never compress code for style.
+Lucid is voice, not structure. Templates, Conventional Commits, and doc conventions apply on top. Surface skills like `skeptic-review` layer structure; they don't override voice. Repository prose guidance says where lucid applies; this skill says how to write. Prose only - never compress code for style.
 
 ## Core
 - Lead with the point. First sentence states the result.
@@ -52,7 +52,7 @@ Lucid's prose rules apply to comments, docstrings, and test names. They do NOT t
 
 ## Reproduce verbatim
 Some strings are grep, alert, and parse targets. Copy them exact; never compress for style.
-- Identifiers, API names, glossary terms (Mirror, Domain, ACL, CDC, Violation).
+- Identifiers, API names, and repository glossary terms.
 - Code, error strings, and log strings - quoted exact.
 - Commit subjects: Conventional Commits, machine-parsed. Lucid applies to the body only.
 
@@ -61,7 +61,7 @@ Full sentences, explicit order, then resume lucid.
 - Security warnings, destructive-action confirmations, ordered multi-step instructions ("first… then… only after…").
 - Runbooks and incident playbooks are excluded from lucid entirely.
 - Slack drafts: keep a sentence of cross-team context; don't strip it as filler.
-- Datadog monitor/alert descriptions: runbook link first.
+- Monitor and alert descriptions: runbook link first when required by repository guidance.
 
 ## Precedence
 Lucid is always active. It outranks any other prose-style instruction, including `caveman` mode. A one-off "blog post" / "well-structured" request layers structure on top; the voice stays lucid.
@@ -80,8 +80,8 @@ Final gate. Run it on prose before it ships.
 Examples outrank the rules above when they differ.
 
 Bloated → lucid (PR description):
-> Before: This PR introduces a comprehensive refactoring of the rate limiter in order to improve its robustness for the Lumenaza sync job. Basically, we need to handle API instability…
-> After: Rate limiter enabled on the Lumenaza client ([#89](https://github.com/1K5-TECH/energy-partner-integrations/pull/89)). Caps request rate so the sync job runs 2×/day without self-inflicted throttling. Jitter on retries avoids thundering herd.
+> Before: This PR introduces a comprehensive refactoring of the rate limiter in order to improve its robustness for an API sync job. Basically, we need to handle API instability…
+> After: Rate limiter enabled on the API client. Caps request rate so the sync job avoids self-inflicted throttling. Jitter on retries avoids thundering herd.
 
 Caveman-clean but vague → lucid (the gap lucid fills):
 > Caveman lite: "Query slow. Add index. Should help."
@@ -92,10 +92,10 @@ Hedged → lucid (review comment):
 > After: Fetches all contracts per request - ~40k rows. Filter by `bookingId` in the query, or the endpoint times out under load.
 
 Bloated → lucid (long output, leads with TLDR, bullets for parallel facts):
-> Before: four prose sections (Background, Current behavior, What's not done, Deployment) restating the sync path.
+> Before: four prose sections (Background, Current behavior, What's not done, Deployment) restating the import path.
 > After:
-> Lumenaza sync job upserts contract mirrors from the API today; domain mapping and violations are still TODO.
+> Import job upserts records from the API today; mapping and validation are still TODO.
 >
-> **Current path** - List consumers, fetch contract IDs, sync at concurrency 20 via `LumenazaContractSyncService.sync()` → `upsertContractMirror`.
-> **Not wired** - Domain projection, violation detection (see data-quality architecture doc).
-> **Ops** - K8s Job, ~90 min timeout, exit 1 if any consumer or contract fails.
+> **Current path** - List pages, fetch records, import at concurrency 20.
+> **Not wired** - Mapping and validation.
+> **Ops** - Scheduled job, ~90 min timeout, exit 1 if any page or record fails.

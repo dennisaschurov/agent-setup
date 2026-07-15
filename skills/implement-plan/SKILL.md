@@ -16,21 +16,22 @@ Ask for a missing path. Never run tests locally unless the user asks.
 ## Workflow
 
 1. Follow [select-model](../select-model/SKILL.md):
+
    - **(1) implementer** - lighter model recommended.
    - **(2) thermo reviewer** - flagship recommended.
    - **(3) triage/fix planner** - flagship recommended.
 
-2. Read [CONTEXT.md](../../../CONTEXT.md) and repo [conventions](https://energy-partner-integrations.vercel.app/docs/conventions). Derive `<slug>` from the plan filename and `feat` or `fix` from its intent; ask only if ambiguous. Create a sibling worktree from fresh `origin/main`:
+2. Read applicable repository guidance, e.g. AGENTS.md, CONTEXT.md, or other agent rule directories. Detect the default branch and remote. Derive `<slug>` from the plan filename and `feat` or `fix` from its intent; ask only if ambiguous. Create a sibling worktree from the remote default branch:
 
 ```bash
 REPO_ROOT=$(git rev-parse --show-toplevel)
-git -C "$REPO_ROOT" fetch origin
-git -C "$REPO_ROOT" worktree add "<worktree_path>" -b "<type>/<slug>" origin/main
+git -C "$REPO_ROOT" fetch "<remote>"
+git -C "$REPO_ROOT" worktree add "<worktree_path>" -b "<type>/<slug>" "<remote>/<default-branch>"
 mkdir -p "<worktree_path>/.cursor/plans"
 cp "<plan_path>" "<worktree_path>/.cursor/plans/<slug>.md"
 ```
 
-For ENPAI, use `.../energy-partner-integrations/<slug>`. Reuse an existing matching plan worktree; otherwise append `-2` on collision. From now on, every file, git, lint, and `gh` operation runs in this worktree.
+Follow the repository's worktree and plan-file conventions. Reuse an existing matching plan worktree; otherwise append `-2` on collision. From now on, every file, git, lint, and `gh` operation runs in this worktree.
 
 Commit the copied plan through [commit](../commit/SKILL.md).
 
@@ -40,24 +41,25 @@ Commit the copied plan through [commit](../commit/SKILL.md).
 Work exclusively inside the worktree: {worktree_path}
 Implement strictly against: {plan path or fix tasks}
 Do not edit files outside the worktree.
-Follow repo conventions (no package-level env, DI-only config, Nx boundaries).
+Follow applicable repository conventions.
 Return only a short summary; do not paste code.
 ```
 
-Run `pnpm --dir "<worktree_path>" run lint:fix` and resolve residual errors.
+Run the repository's formatting and lint command from the worktree and resolve residual errors.
 
 4. Follow [commit](../commit/SKILL.md) and [push-pr](../push-pr/SKILL.md) from the worktree. Create a draft PR.
 
 5. Capture the PR head SHA. In one long-running shell loop, poll its check runs every 30 seconds until `Cursor Bugbot` appears and reaches `completed`. Wait for maximum 5 minutes for completion. If the PR head SHA changes, restart the wait for the new SHA.
 
 After completion, collect agent reviews from all three PR surfaces:
-   - `repos/{owner}/{repo}/pulls/{n}/comments`
-   - `repos/{owner}/{repo}/pulls/{n}/reviews`
-   - `repos/{owner}/{repo}/issues/{n}/comments`
+
+- `repos/{owner}/{repo}/pulls/{n}/comments`
+- `repos/{owner}/{repo}/pulls/{n}/reviews`
+- `repos/{owner}/{repo}/issues/{n}/comments`
 
 Compress and deduplicate findings as `id | file:line | one-line claim`.
 
-6. Gather only changed paths with `git -C "<worktree_path>" diff --name-status origin/main...HEAD`. Delegate to `thermo-nuclear-review-subagent` on model (2). Do not provide the original plan to the subagent.
+6. Gather only changed paths against the detected remote default branch (e.g. main). Delegate to `thermo-nuclear-review-subagent` on model (2). Do not provide the original plan to the subagent.
 
 ```
 Full Repository Path: {worktree_path}

@@ -15,6 +15,7 @@ Write one reviewed plan in the current checkout. Do not create a worktree, edit 
 ## Workflow
 
 1. Follow [select-model](../select-model/SKILL.md):
+
    - **(1) writer** - flagship recommended.
    - **(2) reviewer/fixer** - flagship recommended.
 
@@ -25,7 +26,7 @@ Write one reviewed plan in the current checkout. Do not create a worktree, edit 
 ```
 Goal: {goal}
 Decisions: {grilling outcome, or user instructions}
-Read CONTEXT.md and repo conventions.
+Read applicable repository guidance, e.g. AGENTS.md, CONTEXT.md, or other agent rule directories.
 Write .cursor/plans/{slug}.md with title, required cost estimate, goal, approach,
 ordered tasks, likely files, risks, and measurable completion criteria.
 Do not implement code. Do not echo this prompt back.
