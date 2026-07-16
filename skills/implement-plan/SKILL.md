@@ -1,11 +1,11 @@
 ---
 name: implement-plan
-description: Implement a plan in an isolated worktree with a review loop. Implement, push a draft PR, wait for BugBot, thermo-nuclear-review the code and the bot findings, triage, fix, push. Use when the user says /implement-plan, or wants to build out an existing plan file.
+description: Implement a plan in an isolated worktree with a Linear ticket and review loop. Create a ticket, implement, push a draft PR, wait for BugBot, thermo-nuclear-review the code and the bot findings, triage, fix, push. Use when the user says /implement-plan, or wants to build out an existing plan file.
 ---
 
 # Implement Plan
 
-Implement a plan in a fresh worktree, open a draft PR, wait for Cursor BugBot to finish, then run thermo-nuclear review and one autonomous fix pass. Wait for all GitHub checks and fix branch-caused failures once. Leave the PR draft and worktree available for inspection.
+Implement a plan in a fresh worktree, create a Linear ticket, open a draft PR, wait for Cursor BugBot to finish, then run thermo-nuclear review and one autonomous fix pass. Wait for all GitHub checks and fix branch-caused failures once. Leave the PR draft and worktree available for inspection.
 
 ```
 /implement-plan <path-to-plan.md>
@@ -21,21 +21,26 @@ Ask for a missing path. Never run tests locally unless the user asks.
    - **(2) thermo reviewer** - flagship recommended.
    - **(3) triage/fix planner** - flagship recommended.
 
-2. Read applicable repository guidance, e.g. AGENTS.md, CONTEXT.md, or other agent rule directories. Detect the default branch and remote. Derive `<slug>` from the plan filename and `feat` or `fix` from its intent; ask only if ambiguous. Create a sibling worktree from the remote default branch:
+2. Read the plan and applicable repository guidance, e.g. AGENTS.md, CONTEXT.md, or other agent rule directories. Before implementation begins, create a Linear ticket from the plan.
+
+   - Derive a concise outcome-oriented title and short specification bullets from the plan.
+   - Include only the feature's exact user-visible behavior, business rules, constraints, and acceptance criteria. Do not copy implementation steps, code-level design, file paths, rollout mechanics, or test commands from the plan.
+   - Use the ticket's project and team when they are clear from repository context (e.g. AGENTS.md); otherwise ask.
+   - Record the Linear identifier for the branch and PR.
+
+   Then detect the default branch and remote. Derive `<slug>` from the plan filename and `feat` or `fix` from its intent; ask only if ambiguous. Create a sibling worktree from the remote default branch:
 
 ```bash
 REPO_ROOT=$(git rev-parse --show-toplevel)
 git -C "$REPO_ROOT" fetch "<remote>"
-git -C "$REPO_ROOT" worktree add "<worktree_path>" -b "<type>/<slug>" "<remote>/<default-branch>"
+git -C "$REPO_ROOT" worktree add "<worktree_path>" -b "<type>/<linear-id>-<slug>" "<remote>/<default-branch>"
 mkdir -p "<worktree_path>/.cursor/plans"
 cp "<plan_path>" "<worktree_path>/.cursor/plans/<slug>.md"
 ```
 
-Follow the repository's worktree and plan-file conventions. Reuse an existing matching plan worktree; otherwise append `-2` on collision. From now on, every file, git, lint, and `gh` operation runs in this worktree.
+Follow the repository's worktree and plan-file conventions. Reuse an existing matching plan worktree; otherwise append `-2` on collision. Keep the copied plan local to the worktree: never stage, commit, include, or push it. From now on, every file, git, lint, and `gh` operation runs in this worktree.
 
-Commit the copied plan through [commit](../commit/SKILL.md).
-
-3. Delegate to `implementer` on model (1), using this prompt for both the original plan and any later fix plan:
+1. Delegate to `implementer` on model (1), using this prompt for both the original plan and any later fix plan:
 
 ```
 Work exclusively inside the worktree: {worktree_path}
@@ -47,7 +52,7 @@ Return only a short summary; do not paste code.
 
 Run the repository's formatting and lint command from the worktree and resolve residual errors.
 
-4. Follow [commit](../commit/SKILL.md) and [push-pr](../push-pr/SKILL.md) from the worktree. Create a draft PR.
+4. Follow [commit](../commit/SKILL.md) and [push-pr](../push-pr/SKILL.md) from the worktree. Create a draft PR that references the Linear ticket identifier and URL; do not include the local plan or its implementation details in the PR.
 
 5. Capture the PR head SHA. In one long-running shell loop, poll its check runs every 30 seconds until `Cursor Bugbot` appears and reaches `completed`. Wait for maximum 5 minutes for completion. If the PR head SHA changes, restart the wait for the new SHA.
 
