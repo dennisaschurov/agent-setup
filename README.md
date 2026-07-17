@@ -12,6 +12,21 @@ Portable Cursor skills for repository-independent planning, implementation, revi
 - `write-plan` - reviewed implementation planning
 - `implement-plan` - isolated worktree implementation
 - `done` - merged PR cleanup and worktree removal
+- `prune-branches` - delete stale local branches and worktrees whose work has landed or whose PR was closed
+
+## External prerequisites
+
+These skills are not bundled with this collection. Install them before invoking
+the workflow that requires them, then start a new agent session so the capability
+is discovered.
+
+| Dependency | Required by | Installation |
+| --- | --- | --- |
+| Thermos plugin (`thermo-nuclear-review-subagent`) | `implement-plan` | Run `/add-plugin thermos` in Cursor. |
+| `grilling` skill | `write-plan` only when using `/grill-me` or another grilling trigger | Install a skill named `grilling` from the upstream source your team uses, under either `~/.cursor/skills/` or `~/.agents/skills/`. |
+
+Each dependent workflow verifies its required capability before starting and
+stops with a link here if it is unavailable.
 
 ## Install without copying
 
