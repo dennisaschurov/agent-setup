@@ -95,6 +95,8 @@ Wait once more with `gh pr checks --watch --interval 120`. Do not run another CI
 
 10. Leave the PR draft and worktree in place. Move the Linear ticket to `Review` and comment on it with the PR URL.
 
+## Result
+
 End every `/implement-plan` run with a concise Markdown status table in the chat. This table is mandatory, including when implementation or CI is blocked:
 
 | PR                                           | Repo   | Linear     | Worktree                     | CI                                     | BugBot                           | Thermo-review                 | Fixes applied          |

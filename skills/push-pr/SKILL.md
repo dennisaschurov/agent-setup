@@ -9,7 +9,7 @@ You know `git push` and `gh pr create`. This skill only carries what's non-obvio
 
 ## Before pushing
 
-- Never push on the detected default branch — stop and tell the user to branch first.
+- If the current branch is the detected default branch and there are changes to push, create a new descriptive branch from the changes before continuing. Never push directly to the default branch.
 - If there are uncommitted changes, run the [commit](../commit/SKILL.md) skill first.
 - If there are no commits beyond the detected remote default branch, there is nothing to push — stop.
 
