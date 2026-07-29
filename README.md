@@ -8,15 +8,12 @@ These skills are not bundled with this collection. Install them before invoking
 the workflow that requires them, then start a new agent session so the capability
 is discovered.
 
-| Dependency                                        | Required by                       | Installation                                 |
-| ------------------------------------------------- | --------------------------------- | -------------------------------------------- |
-| Thermos plugin (`thermo-nuclear-review-subagent`) | `implement-plan`, `pr-review-fix` | Run `/add-plugin thermos` in Cursor.         |
-| `grilling` skill                                  | `write-plan`                      | Install from https://github.com/mattpocock`. |
+| Dependency                                        | Required by                       | Installation                               |
+| ------------------------------------------------- | --------------------------------- | ------------------------------------------ |
+| Thermos plugin (`thermo-nuclear-review-subagent`) | `implement-plan`, `pr-review-fix` | Run `/add-plugin thermos` in Cursor.       |
+| `grilling` skill                                  | `write-plan`                      | Install from https://github.com/mattpocock |
 
-Each dependent workflow verifies its required capability before starting and
-stops with a link here if it is unavailable.
-
-## Install without copying
+## Installation
 
 From the repo root, link the skill collection into Cursor:
 
