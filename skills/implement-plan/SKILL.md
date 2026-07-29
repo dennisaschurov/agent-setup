@@ -23,14 +23,14 @@ Ask for a missing path. Never run tests locally unless the user asks.
    - **(2) thermo reviewer** - flagship recommended.
    - **(3) triage/fix planner** - flagship recommended.
 
-3. Read the plan and applicable repository guidance, e.g. AGENTS.md, CONTEXT.md, or other agent rule directories. Before implementation begins, create a Linear ticket (status `In Progress`) from the plan.
+3. Read the plan and applicable repository guidance, e.g. AGENTS.md, CONTEXT.md, or other agent rule directories. Before implementation begins, create one Linear ticket (status `In Progress`) for each repository touched by the plan. For the linear ticket:
 
    - Derive a concise outcome-oriented title and short specification bullets from the plan.
    - Include only the feature's exact user-visible behavior, business rules, constraints, and acceptance criteria. Do not copy implementation steps, code-level design, file paths, rollout mechanics, or test commands from the plan.
    - Use the ticket's project and team when they are clear from repository context (e.g. AGENTS.md); otherwise ask.
    - Record the Linear identifier for the branch and PR.
 
-   Then detect the default branch and remote. Derive `<slug>` from the plan filename and `feat` or `fix` from its intent; ask only if ambiguous. Create a sibling worktree from the remote default branch:
+Then detect the default branch and remote. Derive `<slug>` from the plan filename and `feat` or `fix` from its intent; ask only if ambiguous. Create a sibling worktree from the remote default branch:
 
 ```bash
 REPO_ROOT=$(git rev-parse --show-toplevel)
@@ -88,6 +88,8 @@ Return only id | severity | label | reason, followed by fix tasks.
 ```
 
 Report the table as information. If findings are valid, run the model (1) implementer prompt with the fix tasks, run `lint:fix`, then commit and push to the existing PR. Otherwise skip the fix pass.
+
+For all PR comments fetched in step 6, resolve them if they were fixed (or marked as wrong/wont-fix) during this steps.
 
 9. Wait up to 15 minutes for GitHub checks with `gh pr checks --watch --interval 120`. For branch-caused failures, inspect logs and give model (3) a compact failure summary plus the original plan. Delegate its fix tasks to model (1), run `lint:fix`, then commit and push to the existing PR. Report infrastructure, flaky, permission, cancelled, and unrelated failures without changing code or weakening checks.
 

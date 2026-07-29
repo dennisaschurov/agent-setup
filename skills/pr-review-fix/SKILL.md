@@ -68,7 +68,9 @@ Return only a short summary; do not paste code.
 
 Run repository's formatting and lint command, resolve residual errors, then follow [commit](../commit/SKILL.md) and [push-pr](../push-pr/SKILL.md) to update existing PR. Otherwise skip fix pass.
 
-7. Wait up to 15 minutes for GitHub checks with `gh pr checks --watch --interval 120`. For branch-caused failures, inspect logs and give model (3) a compact failure summary plus current PR title and summary. Delegate its fix tasks to model (1), run repository's formatting and lint command, then commit and push to existing PR. Report infrastructure, flaky, permission, cancelled, and unrelated failures without changing code or weakening checks.
+For all PR comments fetched in step 4, resolve them if they were fixed (or marked as wrong/wont-fix) during this steps.
+
+1. Wait up to 15 minutes for GitHub checks with `gh pr checks --watch --interval 120`. For branch-caused failures, inspect logs and give model (3) a compact failure summary plus current PR title and summary. Delegate its fix tasks to model (1), run repository's formatting and lint command, then commit and push to existing PR. Report infrastructure, flaky, permission, cancelled, and unrelated failures without changing code or weakening checks.
 
 Wait once more with `gh pr checks --watch --interval 120`. Do not run another CI fix pass. Report remaining failed, timed-out, or pending checks.
 
