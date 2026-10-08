@@ -52,11 +52,19 @@ Return only path:line | High/Medium/Low | problem | fix. Do not paste code.
 ```
 Read changed code, current PR title and summary, and review findings yourself.
 Label each finding valid, misinterpretation, or wont-fix with one reason tied to
-the code or stated PR intent. Write focused tasks for valid findings only.
-Return only id | severity | label | reason, followed by fix tasks.
+the code or stated PR intent. Write a focused fix task for every finding,
+except the discarded ones.
+Return only id | severity | label | reason | proposed fix, for all findings.
 ```
 
-Report table as information. If findings are valid, delegate fix tasks to `implementer` on model (1):
+Report the full table to the user, then confirm each finding in a single question form, one question per finding. Batch Low-severity findings into one question if there are more than ten. Options depend on the label:
+
+- valid: a) apply the proposed fix (recommended) b) skip, record as wont-fix
+- misinterpretation or wont-fix: a) agree, skip (recommended) b) disagree, apply a proposed fix
+
+The free-text option covers a user-supplied approach; do not add it as a fixed choice. If there are no findings, skip this step and step 7.
+
+7. Based on the user's answers, delegate the selected fix tasks to `implementer` on model (1):
 
 ```
 Work exclusively inside worktree: {worktree_path}
@@ -66,11 +74,11 @@ Follow applicable repository conventions.
 Return only a short summary; do not paste code.
 ```
 
-Run repository's formatting and lint command, resolve residual errors, then follow [commit](../commit/SKILL.md) and [push-pr](../push-pr/SKILL.md) to update existing PR. Otherwise skip fix pass.
+Run repository's formatting and lint command, resolve residual errors, then follow [commit](../commit/SKILL.md) and [push-pr](../push-pr/SKILL.md) to update existing PR. If the user selected no fixes, skip the fix pass.
 
-For all PR comments fetched in step 4, resolve them if they were fixed (or marked as wrong/wont-fix) during this steps.
+For all PR comments fetched in step 4, resolve them if they were fixed (or marked as wrong/wont-fix) during these steps.
 
-1. Wait up to 15 minutes for GitHub checks with `gh pr checks --watch --interval 120`. For branch-caused failures, inspect logs and give model (3) a compact failure summary plus current PR title and summary. Delegate its fix tasks to model (1), run repository's formatting and lint command, then commit and push to existing PR. Report infrastructure, flaky, permission, cancelled, and unrelated failures without changing code or weakening checks.
+8. Wait up to 15 minutes for GitHub checks with `gh pr checks --watch --interval 120`. For branch-caused failures, inspect logs and give model (3) a compact failure summary plus current PR title and summary. Delegate its fix tasks to model (1), run repository's formatting and lint command, then commit and push to existing PR. Report infrastructure, flaky, permission, cancelled, and unrelated failures without changing code or weakening checks.
 
 Wait once more with `gh pr checks --watch --interval 120`. Do not run another CI fix pass. Report remaining failed, timed-out, or pending checks.
 

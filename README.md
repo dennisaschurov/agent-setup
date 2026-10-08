@@ -30,3 +30,11 @@ ln -s "$(pwd)/skills" ~/.agents/skills/Skills
 ```
 
 Create only one link. Linking the same skills under both locations can cause duplicate discovery.
+
+## When to use what skill
+
+| Skill            | When to use                                                                                                    |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| `write-plan`     | For planning of complex features (e.g. 20+ files or across multiple repos).                                    |
+| `implement-plan` | For implementing a plan including a full review + fix cycle. Recommended for first iteration of a new feature. |
+| `pr-review-fix`  | Recommended for follow-up iterations of a new feature.                                                         |
