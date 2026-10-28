@@ -23,7 +23,7 @@ Ask for a missing path. Never run tests locally unless the user asks.
    - **(2) thermo reviewer** - flagship recommended.
    - **(3) triage/fix planner** - flagship recommended.
 
-3. Read the plan and applicable repository guidance, e.g. AGENTS.md, CONTEXT.md, or other agent rule directories. Before implementation begins, create one Linear ticket (status `In Progress`) for each repository touched by the plan. For the linear ticket:
+3. Read the plan and applicable repository guidance, e.g. AGENTS.md, CONTEXT.md, a code style document such as `code-style.md`, or other agent rule directories. Before implementation begins, create one Linear ticket (status `In Progress`) for each repository touched by the plan. For the linear ticket:
 
    - Derive a concise outcome-oriented title and short specification bullets from the plan.
    - Include only the feature's exact user-visible behavior, business rules, constraints, and acceptance criteria. Do not copy implementation steps, code-level design, file paths, rollout mechanics, or test commands from the plan.
@@ -48,7 +48,8 @@ Follow the repository's worktree and plan-file conventions. Reuse an existing ma
 Work exclusively inside the worktree: {worktree_path}
 Implement strictly against: {plan path or fix tasks}
 Do not edit files outside the worktree.
-Follow applicable repository conventions.
+Before writing code, read the repository's code style document if one exists
+(e.g. code-style.md) and follow it. Follow applicable repository conventions.
 Return only a short summary; do not paste code.
 ```
 

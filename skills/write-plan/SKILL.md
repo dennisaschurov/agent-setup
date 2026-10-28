@@ -11,47 +11,41 @@ Write one reviewed plan in the current checkout. Do not create a worktree, edit 
 /write-plan <goal>
 ```
 
-## Workflow
+## Select models
 
-1. Verify that the `grilling` skill is available in this session. If it is unavailable, stop before creating a plan and direct the user to the [external prerequisites](../../README.md#external-prerequisites). Do not substitute another workflow.
+Follow [select-model](../select-model/SKILL.md) for one role: **reviewer** - flagship recommended. The main agent interviews and writes the plan.
 
-2. Evaluate the user's goal and relevant prior context. Look up available facts, identify unresolved decisions, ambiguities, assumptions, dependencies, and constraints.
+## Interview
 
-3. Apply the attached `grilling` skill in the main chat. Scale the grilling to the remaining uncertainty: ask every material decision one at a time with a recommendation; when no material decision remains, still ask one confirmation that the agent's interpretation is correct. Continue only after shared understanding.
+1. Start from any shared understanding already established in this session. Read applicable repository guidance, e.g. AGENTS.md, CONTEXT.md, or agent rule directories.
+2. Restate the goal and derive its requirements. Look up facts in the environment instead of asking.
+3. List unresolved decisions, ambiguities, assumptions, dependencies, and constraints. For each mechanism the goal adds, extends, or changes, look for a version that removes or narrows it. Treat extend versus remove-or-narrow as a decision.
+4. Ask the user. Batch independent questions in one response, grouped by decision-tree branch. Ask a dependent question only after its parent is answered. Give each question a plain explanation and your recommended answer.
+5. Repeat until only low-stakes assumptions remain. Summarize the shared understanding, including those assumptions, and wait for confirmation.
 
-4. Follow [select-model](../select-model/SKILL.md):
+## Write plan
 
-   - **(1) writer** - flagship recommended.
-   - **(2) reviewer/fixer** - flagship recommended.
+Derive a kebab-case `{slug}` and write `.cursor/plans/{slug}.md` with:
 
-5. Derive a kebab-case `<slug>`. Delegate to a `generalPurpose` subagent on model (1):
+- title, followed by the required cost estimate
+- goal
+- approach: mechanisms added, changed, or removed, plus rejected alternatives and why
+- ordered tasks with likely files
+- risks and accepted assumptions
+- measurable completion criteria
 
-```
-Goal: {goal}
-Decisions: {grilling outcome and user instructions}
-Read applicable repository guidance, e.g. AGENTS.md, CONTEXT.md, or other agent rule directories.
-Write .cursor/plans/{slug}.md with title, required cost estimate, goal, approach,
-ordered tasks, likely files, risks, and measurable completion criteria.
-Do not implement code. Do not echo this prompt back.
-```
+Specify what the interview decided. Mark anything left open as the implementer's choice.
 
-6. Delegate to a fresh `generalPurpose` subagent on model (2). Apply the exact `/review-plan` contract inline because subagents cannot invoke slash commands:
+## Review plan
 
-```
-Read .cursor/plans/{slug}.md. Review it step-by-step for ambiguities,
-contradictions, and unclear sections. Return only location + problem for each
-finding, then specific clarification questions. Do not rewrite or paste the plan.
-```
-
-7. Relay clarification questions with `AskQuestion`. Skip when none exist.
-
-8. Delegate one fix pass to `generalPurpose` on model (2):
+1. Delegate to a fresh `generalPurpose` subagent on the reviewer model:
 
 ```
-Findings: {from review}
-Answers: {from user, or none}
-Edit .cursor/plans/{slug}.md to resolve every finding and fold in the answers.
-Preserve the cost estimate. Return only a one-line edit summary.
+Read .cursor/plans/{slug}.md and the repository code it references. Review it step by step for ambiguities, contradictions, unclear sections, and missing or unmeasurable completion criteria. For each mechanism, judge whether its complexity is warranted and name a simpler alternative if one exists.
+Return only location | problem | simpler alternative (if any), then
+clarification questions. Do not rewrite or paste the plan.
 ```
 
-9. Ask whether to continue with [implement-plan](../implement-plan/SKILL.md). A yes starts it immediately with `.cursor/plans/{slug}.md`.
+2. Fix unambiguous findings directly. Put clarification questions and every simpler-alternative finding to the user in one response, each with a plain explanation and your recommended answer. Skip when none exist.
+3. Fold accepted answers into the plan. Record rejected alternatives under approach.
+4. Reply with a short summary of the plan and ask whether to continue with [implement-plan](../implement-plan/SKILL.md). A yes starts it immediately with `.cursor/plans/{slug}.md`.
