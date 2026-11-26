@@ -31,7 +31,7 @@ Follow [reach-understanding](../reach-understanding/SKILL.md) for `<goal>`. Trea
 
 1. Search the project with `list_issues` for existing tickets that cover the same work. Ask before creating a likely duplicate.
 2. For each ticket, write a concise outcome-oriented title and a short specification. Include all decisions made in the interview and collected via the shared understanding.
-3. Create each ticket with `save_issue`, setting team, project, milestone (if any), and assignee (omit when unassigned). Create blockers first and link dependents with `blockedBy`.
+3. Create each ticket with `save_issue`, setting team, project, state, milestone (if any), and assignee (omit when unassigned). Set `state` to `Backlog` unless the interview chose another. Create blockers first and link dependents with `blockedBy`.
 
 ## Response
 

@@ -104,7 +104,8 @@ End every `/implement-plan` run with a concise Markdown status table in the chat
 
 | PR                                           | Repo   | Linear     | Worktree                     | CI                                     | BugBot                           | Thermo-review                 | Fixes applied          |
 | -------------------------------------------- | ------ | ---------- | ---------------------------- | -------------------------------------- | -------------------------------- | ----------------------------- | ---------------------- |
-| [#123](https://github.com/org/repo/pull/123) | `repo` | `TEAM-123` | `/absolute/path/to/worktree` | ✅ all green / ⚠️ details / ❌ details | ✅ clean / ⚠️ findings / pending | SHIP / SHIP-WITH-NITS / BLOCK | Concise summary or `—` |
+| [#123](https://github.com/org/repo/pull/123) | `repo` | `TEAM-123` | [/absolute/path/to/worktree](cursor://file/absolute/path/to/worktree?windowId=_blank) | ✅ all green / ⚠️ details / ❌ details | ✅ clean / ⚠️ findings / pending | SHIP / SHIP-WITH-NITS / BLOCK | Concise summary or `—` |
 
 - Use the actual PR link, repository, Linear identifier, and absolute local worktree path.
+- Render every worktree path shown to the user as a Markdown link whose text is the absolute path and whose target is `cursor://file<absolute-path>?windowId=_blank`, so a click opens it in a new Cursor window. Percent-encode spaces in the target only.
 - Follow the table with only the essential details: selected models, unresolved findings (if any), and the next required user decision. Do not restate the full implementation narrative.
