@@ -26,6 +26,7 @@ Derive a kebab-case `{slug}` and write `.cursor/plans/{slug}.md` with:
 - title, followed by the required cost estimate
 - goal
 - approach: mechanisms added, changed, or removed, plus rejected alternatives and why
+- PR split: one PR, or a sequence of independently mergeable PRs (no stacked PRs) when any repo's change is large
 - ordered tasks with likely files
 - risks and accepted assumptions
 - measurable completion criteria
@@ -37,7 +38,7 @@ Specify what the interview decided. Mark anything left open as the implementer's
 1. Delegate to a fresh `generalPurpose` subagent on the reviewer model:
 
 ```
-Read .cursor/plans/{slug}.md and the repository code it references. Review it step by step for ambiguities, contradictions, unclear sections, and missing or unmeasurable completion criteria. For each mechanism, judge whether its complexity is warranted and name a simpler alternative if one exists.
+Read .cursor/plans/{slug}.md and the repository code it references. Review it step by step for ambiguities, contradictions, unclear sections, and missing or unmeasurable completion criteria. For each mechanism, judge whether its complexity is warranted and name a simpler alternative if one exists. If any repo's change is large (roughly >400 non-test lines, multiple schema changes, or distinct concerns), flag whether it splits cleanly into independently mergeable PRs with no dead schema or horizontal layer splits.
 Return only location | problem | simpler alternative (if any), then
 clarification questions. Do not rewrite or paste the plan.
 ```
